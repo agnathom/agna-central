@@ -16,9 +16,13 @@ function buildNav(){
 /* ---------- roteador ---------- */
 let curName=null;
 function routeName(){const n=(location.hash.replace(/^#\/?/,'')||'home').split(/[/?]/)[0];return EQ.views[n]?n:'home'}
+let mounted=null;
 function paint(){
   const v=EQ.cur;
-  try{view.innerHTML=v.render();if(v.mount)v.mount(view)}
+  /* módulo React já montado: só avisa o React (mantém as animações) */
+  if(v.react&&mounted===v&&v._el&&view.contains(v._el)){EQ.update();return}
+  if(mounted&&mounted.unmount){mounted.unmount()}mounted=null;
+  try{view.innerHTML=v.render();if(v.mount)v.mount(view);mounted=v}
   catch(err){console.error(err);view.innerHTML=`<div class="empty"><b>Erro no módulo</b>${EQ.esc(err.message)}</div>`}
 }
 function go(){
@@ -74,7 +78,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 
-buildNav();tick();setInterval(tick,15000);
+buildNav();if(EQ.initPalette)EQ.initPalette();var cb=document.getElementById('cmdbtn');if(cb)cb.onclick=()=>window.dispatchEvent(new Event('eq:palette'));tick();setInterval(tick,15000);
 if(EQ.focusTick)setInterval(EQ.focusTick,500);
 go();
 })();

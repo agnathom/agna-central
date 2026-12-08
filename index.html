@@ -28,17 +28,24 @@
         <div class="sub" id="sub"></div>
       </div>
       <div class="sp"></div>
+      <button id="cmdbtn" class="cmdbtn" type="button" aria-label="Abrir paleta de comandos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar…</span><kbd>Ctrl K</kbd></button>
       <div id="clock"><b>--:--</b><span></span></div>
     </header>
     <section id="view" aria-live="polite"></section>
   </main>
 </div>
 
+<div id="cmdk"></div>
 <div id="modal" role="dialog" aria-modal="true"></div>
 <div id="toast"></div>
 
+<script src="js/vendor/react.production.min.js"></script>
+<script src="js/vendor/react-dom.production.min.js"></script>
+<script src="js/vendor/htm.js"></script>
 <script src="js/core.js"></script>
 <script src="js/charts.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/v-home.js"></script>
 <script src="js/v-habits.js"></script>
 <script src="js/v-plan.js"></script>

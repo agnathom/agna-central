@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const KEY='eqp.hud.v1';
-const EQ=window.EQ={views:{},order:[],cur:null,ver:'2.0.0'};
+const EQ=window.EQ={views:{},order:[],cur:null,ver:'2.1.0'};
 
 /* ---------- estado ---------- */
 const DEF=()=>({v:1,hlog:{},focus:{cfg:{focus:25,short:5,long:15},mode:'focus',endAt:null,left:null,task:'',sessions:{},log:[]},profile:{name:'Thom'},vision:'',dreams:[],habits:[],prod:{},goals:[],courses:[],books:[],readingGoal:{},days:{},

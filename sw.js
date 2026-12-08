@@ -1,7 +1,7 @@
 /* Service worker — Equilíbrio Produtivo (offline-first) */
-const VER='eqp-v2.0.0';
+const VER='eqp-v2.1.0';
 const ASSETS=['./','index.html','css/style.css','manifest.webmanifest','icons/icon.svg','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png',
- 'js/core.js','js/charts.js','js/v-home.js','js/v-habits.js','js/v-plan.js','js/v-books.js','js/v-foco.js','js/v-courses.js','js/v-daily.js','js/v-dreams.js','js/v-ikigai.js','js/v-prod.js','js/v-settings.js','js/main.js'];
+ 'js/vendor/react.production.min.js','js/vendor/react-dom.production.min.js','js/vendor/htm.js','js/fx.js','js/ui.js','js/core.js','js/charts.js','js/v-home.js','js/v-habits.js','js/v-plan.js','js/v-books.js','js/v-foco.js','js/v-courses.js','js/v-daily.js','js/v-dreams.js','js/v-ikigai.js','js/v-prod.js','js/v-settings.js','js/main.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

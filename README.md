@@ -16,3 +16,9 @@ Módulos: Central, Hábitos atômicos (dia, tabela, gráficos), Plano de ação,
 Todos os caminhos são relativos, então funciona em https://usuario.github.io/repo/.
 Dados ficam no localStorage do aparelho: use Config > Exportar para backup.
 Ao alterar arquivos, mude `VER` em sw.js para forçar atualização do cache offline.
+
+## v2.1 — React + animações
+- `js/vendor/`: React 18, ReactDOM e htm, copiados para o projeto (sem build, funcionam offline).
+- `js/ui.js`: componentes React (CountUp, Rings, Line, Check) e a paleta de comandos (Ctrl/⌘+K ou `/`).
+- `js/fx.js`: partículas no fundo, holofote nos cards, tilt 3D e confete (JS puro + canvas).
+- `js/v-home.js`: a Central agora é um componente React. Os outros módulos continuam em template strings.
